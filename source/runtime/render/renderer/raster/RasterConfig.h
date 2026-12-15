@@ -272,8 +272,20 @@ struct RasterConfig {
         {1.0f, 8.0f, 32.0f, 128.0f}; // 级联中心移动超过该阈值后刷新
 
     // MARK: Skybox
+    bool  skybox_enabled = true;
     bool  skybox_exposure_correct_enabled      = true;         // 启用的话，就会找到第一个平行光，乘上它的颜色
     float skybox_exposure_correct_factor_log10 = log10f(0.5f); // 曝光校正因子
+
+    // MARK: Volumetric Fog
+    bool  volumetric_fog_enabled              = true;
+    float volumetric_fog_density              = 0.022f;
+    float volumetric_fog_scattering_intensity = 5.0f;
+    float volumetric_fog_extinction_scale     = 0.45f;
+    float volumetric_fog_anisotropy           = 0.25f;
+    float volumetric_fog_height_falloff       = 0.06f;
+    float volumetric_fog_height_offset        = 1.5f;
+    float volumetric_fog_max_distance         = 90.0f;
+    int   volumetric_fog_sample_count         = 80;
 
     // MARK: Upsample Process
     EUpsampleMode upsample_mode = EUpsampleMode::None;

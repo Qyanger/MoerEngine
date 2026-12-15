@@ -1,3 +1,5 @@
+> **实时体积雾课程项目**　[实现说明、画面对照与运行步骤](docs/VOLUMETRIC_FOG_IMPLEMENTATION.md) · [C++ Pass](source/runtime/render/renderer/raster/VolumetricFogPass.h) · [HLSL Shader](shaders/pipelines/raster/deferred/env_and_atmo/VolumetricFog.frag.hlsl) · [夜路场景生成脚本](tools/generate_night_road_scene.mjs)
+
 # MoerEngine
 
 实时渲染引擎

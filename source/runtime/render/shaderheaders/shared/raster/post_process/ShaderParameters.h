@@ -150,6 +150,32 @@ struct SsrPipelineBindlessParam {
     uint  gbuffer_metal_rough_ao;
 };
 
+struct VolumetricFogPipelineBindlessParam {
+    float3 light_color;
+    float  density;
+
+    float3 point_light_position;
+    float  point_light_radius;
+
+    float3 point_light_color;
+    uint   point_light_enabled;
+
+    float scattering_intensity;
+    float extinction_scale;
+    float anisotropy;
+    float height_falloff;
+
+    float height_offset;
+    float max_distance;
+    uint  sample_count;
+    uint  frame_index;
+
+    uint input_color_tex;
+    uint depth_tex;
+    uint padding0;
+    uint padding1;
+};
+
 struct SmaaSharedPipelineBindlessParam {
     float4x4 clip2world;
     float4x4 clip2prev_clip; // = previous_view_projection * current_inverse_view_projection

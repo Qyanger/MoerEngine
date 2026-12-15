@@ -450,11 +450,49 @@ void RasterUI::ShowConfig() {
     // MARK: Skybox
     if (ImGui::TreeNode("Skybox")) {
 
+        ImGui::Checkbox("Enable Skybox", &m_config.skybox_enabled);
         ImGui::Checkbox("Enable Exposure Correction", &m_config.skybox_exposure_correct_enabled);
         ImGui::SliderFloat(
             "Exp.Cect. Factor (log10)", &m_config.skybox_exposure_correct_factor_log10, -3.0f, 1.0f
         );
 
+        ImGui::TreePop();
+    }
+
+    // MARK: Volumetric Fog
+    ImGui::Checkbox("Enable Volumetric Fog", &m_config.volumetric_fog_enabled);
+    ImGui::SliderFloat(
+        "Volumetric Scattering Intensity",
+        &m_config.volumetric_fog_scattering_intensity,
+        0.0f,
+        16.0f
+    );
+    if (ImGui::Button("Scattering: Low")) {
+        m_config.volumetric_fog_scattering_intensity = 1.5f;
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Scattering: Medium")) {
+        m_config.volumetric_fog_scattering_intensity = 5.0f;
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Scattering: High")) {
+        m_config.volumetric_fog_scattering_intensity = 10.0f;
+    }
+    if (ImGui::TreeNode(
+            "Volumetric Fog",
+            "Volumetric Fog: [%s]",
+            m_config.volumetric_fog_enabled ? "Enable" : "Disable"
+        )) {
+        ImGui::SliderFloat("Fog Density", &m_config.volumetric_fog_density, 0.0f, 0.4f);
+        ImGui::SliderFloat(
+            "Scattering Intensity", &m_config.volumetric_fog_scattering_intensity, 0.0f, 16.0f
+        );
+        ImGui::SliderFloat("Extinction Scale", &m_config.volumetric_fog_extinction_scale, 0.0f, 4.0f);
+        ImGui::SliderFloat("Anisotropy", &m_config.volumetric_fog_anisotropy, -0.9f, 0.9f);
+        ImGui::SliderFloat("Height Falloff", &m_config.volumetric_fog_height_falloff, 0.0f, 1.0f);
+        ImGui::SliderFloat("Height Offset", &m_config.volumetric_fog_height_offset, -20.0f, 20.0f);
+        ImGui::SliderFloat("Max Distance", &m_config.volumetric_fog_max_distance, 1.0f, 300.0f);
+        ImGui::SliderInt("Ray March Samples", &m_config.volumetric_fog_sample_count, 8, 96);
         ImGui::TreePop();
     }
 

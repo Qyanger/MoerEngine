@@ -16,6 +16,7 @@
 #include "SkyboxPass.h"
 #include "SsrPass.h"
 #include "TonemappingPass.h"
+#include "VolumetricFogPass.h"
 #include "debug/RenderDocApi.h"
 #include "misc/Timer.h"
 #include "scene/testcase/SceneTestCaseDispatcher.h"
@@ -64,6 +65,7 @@ RasterRenderer::RasterRenderer(
     geometry_pass                = MakeUnique<GeometryPass>(raster_context);
     lighting_pass                = MakeUnique<LightingPass>(raster_context);
     skybox_pass                  = MakeUnique<SkyboxPass>(raster_context);
+    volumetric_fog_pass          = MakeUnique<VolumetricFogPass>(raster_context);
     ao_pass                      = MakeUnique<AoPass>(raster_context);
     rtao_denoiser_pass           = MakeUnique<RtaoDenoiserPass>(raster_context);
     bfd_pass                     = MakeUnique<BilateralFilterDenoiserPass>(raster_context);
@@ -315,14 +317,19 @@ bool RasterRenderer::RunSingle(const SharedPtr<EditorConfig> editor_config, cons
         lighting_pass->Process(raster_context, raster_config, camera);
 
         //Env&Atmo Pass
-        skybox_pass->Process(raster_context, raster_config, camera);
+        if (raster_config.skybox_enabled) {
+            skybox_pass->Process(raster_context, raster_config, camera);
+        }
+        auto atmosphere_output = volumetric_fog_pass->Process(
+            raster_context, raster_config, camera, time, raster_context.textures.lighting_output
+        );
 
         // Post Process Passes
         // - Ambient Occlusion
-        auto ao_result = ao_pass->Process(raster_context, raster_config, camera, time);
+        auto ao_result = ao_pass->Process(raster_context, raster_config, camera, time, atmosphere_output);
 
         rtao_denoiser_pass->ProcessInPlace(raster_context, raster_config, ao_result.ao_only_idx);
-        ao_pass->CompositeAo(raster_context, raster_config, ao_result.ao_only);
+        ao_pass->CompositeAo(raster_context, raster_config, ao_result.ao_only, atmosphere_output);
 
         TextureWithHandle processing_image = raster_context.textures.ao_output;
 

@@ -137,7 +137,13 @@ public:
     }
 
     AoPassOutput
-    Process(RasterContext& context, const RasterConfig& ui_config, const Camera& camera, uint64 frame_idx) {
+    Process(
+        RasterContext&      context,
+        const RasterConfig& ui_config,
+        const Camera&       camera,
+        uint64              frame_idx,
+        TextureWithHandle   input_image
+    ) {
         const bool half_res = ui_config.ao_half_resolution;
 
         TextureWithHandle ao_only_full = context.textures.ao_output_ambient_only;
@@ -161,7 +167,7 @@ public:
         if (ui_config.ao_mode == EAoMode::RTAO || ui_config.ao_mode == EAoMode::RTAO_AO_ONLY) {
             ProcessRtao(context, ui_config, camera, frame_idx, tex_set);
         } else if (ui_config.ao_mode == EAoMode::SSDO || ui_config.ao_mode == EAoMode::SSDO_AO_ONLY) {
-            ProcessSsdo(context, ui_config, camera, frame_idx, tex_set);
+            ProcessSsdo(context, ui_config, camera, frame_idx, tex_set, input_image);
         } else {
             ProcessAo(context, ui_config, camera, frame_idx, tex_set);
         }
@@ -172,10 +178,12 @@ public:
         };
     }
 
-    void CompositeAo(RasterContext& context, const RasterConfig& ui_config, uint ao_only_hdl) {
+    void CompositeAo(
+        RasterContext& context, const RasterConfig& ui_config, uint ao_only_hdl, TextureWithHandle input_image
+    ) {
         AoCompositeParam param;
         param.ao_tex              = ao_only_hdl;
-        param.color_tex           = context.textures.lighting_output.hdl;
+        param.color_tex           = input_image.hdl;
         param.ao_mode             = static_cast<uint>(ui_config.ao_mode);
         param.is_half_resolution  = ui_config.ao_half_resolution ? 1u : 0u;
         param.full_resolution     = float2(context.textures.ao_output.GetSize());
@@ -274,7 +282,8 @@ public:
         const RasterConfig& ui_config,
         const Camera&       camera,
         uint64              frame_idx,
-        AoTextureSet        tex_set
+        AoTextureSet        tex_set,
+        TextureWithHandle   input_image
     ) {
         SsdoPipelineBindlessParam param;
 
@@ -290,7 +299,7 @@ public:
         param.noise_tex               = context.textures.noise_tex.hdl;
         param.ao_mode                 = static_cast<uint32>(ui_config.ao_mode);
         param.ssdo_depth_bias         = ui_config.ssdo_depth_bias;
-        param.input_image             = context.textures.lighting_output.hdl;
+        param.input_image             = input_image.hdl;
         param.world2clip              = Transpose(camera.GetViewProjectionMatrix());
         param.camera_position         = camera.GetPosition();
 

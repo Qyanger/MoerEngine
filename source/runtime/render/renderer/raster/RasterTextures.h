@@ -21,6 +21,10 @@ namespace Moer::Render::Raster {
     X(TexHandle, shadow_mask, Tex2DTag, TexConfig::Default(PF_R8_UNORM).Usage(E_SAMPLED_COLOR))                 \
     X(TexHandle, lighting_output, Tex2DTag, TexConfig::Default(PF_R16G16B16A16_SFLOAT).Usage(E_SAMPLED_COLOR))  \
     X(TexHandle,                                                                                                \
+      volumetric_fog_output,                                                                                    \
+      Tex2DTag,                                                                                                 \
+      TexConfig::Default(PF_R16G16B16A16_SFLOAT).Usage(E_SAMPLED_COLOR))                                       \
+    X(TexHandle,                                                                                                \
       ao_output,                                                                                                \
       Tex2DTag,                                                                                                 \
       TexConfig::Default(PF_R16G16B16A16_SFLOAT)                                                                \

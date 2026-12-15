@@ -11,6 +11,7 @@ class GeometryPass;
 class DirectionalShadowMaskPass;
 class LightingPass;
 class SkyboxPass;
+class VolumetricFogPass;
 class AoPass;
 class RtaoDenoiserPass;
 class BilateralFilterDenoiserPass;
@@ -69,6 +70,7 @@ private:
     UniquePtr<GeometryPass>                geometry_pass;
     UniquePtr<LightingPass>                lighting_pass;
     UniquePtr<SkyboxPass>                  skybox_pass;
+    UniquePtr<VolumetricFogPass>           volumetric_fog_pass;
     UniquePtr<AoPass>                      ao_pass;
     UniquePtr<RtaoDenoiserPass>            rtao_denoiser_pass;
     UniquePtr<BilateralFilterDenoiserPass> bfd_pass;
